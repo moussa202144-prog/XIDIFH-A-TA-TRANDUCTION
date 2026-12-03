@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>XIDATA SONINKÉ VOICE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>XIDATA SONINKÉ VOICE</h1>
+    <p>La voix du Soninké</p>
+  </header>
+
+  <main class="container">
+
+    <section class="panel">
+      <h2>01 — Texte Soninké</h2>
+
+      <textarea
+        id="soninkeText"
+        placeholder="Écris ou colle ton texte Soninké ici..."
+      ></textarea>
+
+      <button id="clearButton" type="button">
+        Effacer le texte
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>02 — Choisir une voix</h2>
+
+      <select id="voiceSelect">
+  <option value="-1">Recherche des voix Android...</option>
+      </select>
+
+      <p id="voiceDescription">
+        Les voix seront évaluées avec des textes Soninké.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>03 — Prononciation Soninké</h2>
+
+      <label for="pronunciationMode">
+        Mode de traitement
+      </label>
+
+      <select id="pronunciationMode">
+        <option value="hybrid">Hybride</option>
+        <option value="basic">Lecture standard</option>
+      </select>
+
+      <p>
+        Le moteur linguistique préparera le texte
+        avant son envoi au moteur vocal.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>04 — Lecture audio</h2>
+
+      <div class="controls">
+        <button id="playButton" type="button">
+          ▶ Lire
+        </button>
+
+        <button id="pauseButton" type="button">
+          ⏸ Pause
+        </button>
+
+        <button id="stopButton" type="button">
+          ■ Arrêter
+        </button>
+      </div>
+
+      <audio id="audioPlayer" controls></audio>
+
+      <button id="downloadButton" type="button">
+        Télécharger l'audio
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>État du système</h2>
+      <p id="status">Application prête.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    XIDATA SONINKÉ VOICE — 2026
+  </footer>
+
+  <script src="pronunciation-dictionary.js?v=6"></script>
+<script src="soninke-engine.js"></script>
+<script src="test-dictionnaire.js"></script>
+  
+<script>
+const testMoteur = SoninkeEngine.tokenize("A.1 -aana laxami");
+
+const resultatTest = document.createElement("pre");
+resultatTest.textContent =
+  "=== TEST DU MOTEUR SONINKÉ ===\n" +
+  JSON.stringify(testMoteur, null, 2);
+
+  const testPreparation = SoninkeEngine.prepareText(
+  "A.1 -aana laxami",
+  "hybrid"
+);
+
+resultats.push("");
+resultats.push("=== TEST DE PRÉPARATION ===");
+resultats.push("Texte préparé : " + testPreparation.prepared);
+resultats.push("Mots reconnus : " + testPreparation.knownWords);
+resultats.push("Mots inconnus : " + testPreparation.unknownWords);
+resultats.push(
+  "Liste inconnue : " + testPreparation.unknownList.join(", ")
+);
+
+document.body.appendChild(resultatTest);
+</script>
+
+  <script src="audio-engine.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

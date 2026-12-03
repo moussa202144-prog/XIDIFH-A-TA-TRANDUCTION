@@ -1,0 +1,177 @@
+
+/* =====================================
+   XIDATA SONINKÉ VOICE
+   DESIGN PRINCIPAL
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #123c36, #176b55);
+  border-bottom: 3px solid #d4a847;
+}
+
+.header h1 {
+  font-size: 25px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #d5e8df;
+  font-size: 14px;
+}
+
+.container {
+  width: 100%;
+  max-width: 750px;
+  margin: auto;
+  padding: 18px;
+}
+
+.panel {
+  background: #1b2738;
+  padding: 20px;
+  margin-bottom: 18px;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+}
+
+.panel h2 {
+  font-size: 17px;
+  color: #e5bd62;
+  margin-bottom: 17px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: 15px;
+  background: #0f1928;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 9px;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #d4a847;
+}
+
+select {
+  width: 100%;
+  padding: 13px;
+  background: #0f1928;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+button {
+  padding: 12px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #176b55;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.controls button {
+  flex: 1;
+  min-width: 90px;
+  margin-top: 0;
+}
+
+#pauseButton {
+  background: #a87525;
+}
+
+#stopButton {
+  background: #a33d45;
+}
+
+#audioPlayer {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#downloadButton {
+  width: 100%;
+  background: #285c9a;
+}
+
+#clearButton {
+  background: #475569;
+}
+
+#voiceDescription,
+.panel p {
+  color: #b9c6d5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #dce5ee;
+}
+
+#status {
+  color: #8de0b5;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 12px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (min-width: 600px) {
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .container {
+    padding: 28px;
+  }
+
+  .panel {
+    padding: 25px;
+  }
+}
